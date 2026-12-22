@@ -24,7 +24,7 @@ function rand() {
 
 const canvas = document.getElementById('game-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -745,10 +745,11 @@ function stageShot(name) {
     setLights(1);
     const start = track.samples[0];
     const camPos = start.pos.clone()
-      .addScaledVector(start.tangent, -34)
-      .addScaledVector(start.normal, 17).setY(11);
+      .addScaledVector(start.tangent, -47)
+      .addScaledVector(start.normal, 21).setY(16);
     camera.position.copy(camPos);
-    camera.lookAt(start.pos.x, 2.2, start.pos.z);
+    const gridCenter = start.pos.clone().addScaledVector(start.tangent, -17);
+    camera.lookAt(gridCenter.x, 1.6, gridCenter.z);
     camera.fov = 58;
     camera.updateProjectionMatrix();
     for (const racer of racers) racer.speed = 0;
@@ -846,15 +847,22 @@ resize();
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.25, (now - last) / 1000);
   last = now;
   state.time += dt;
   const time = state.time;
 
   if (state.mode === 'menu') {
     const start = track.samples[0];
-    const center = start.pos.clone().addScaledVector(start.tangent, -16);
-    chase.orbit(center, 34, 13, time, 0.14);
+    const sway = Math.sin(time * 0.16) * 5;
+    camera.position.copy(start.pos)
+      .addScaledVector(start.tangent, -44)
+      .addScaledVector(start.normal, 27 + sway)
+      .setY(15.5);
+    const look = start.pos.clone().addScaledVector(start.tangent, -8).setY(2);
+    camera.lookAt(look);
+    if (Math.abs(camera.fov - 56) > 0.1) { camera.fov = 56; camera.updateProjectionMatrix(); }
+    setLights(4);
     for (const racer of racers) animateKart(racer.parts, racer, dt, time);
   } else if (state.mode === 'garage' && garageKart) {
     garageKart.group.rotation.y += dt * 0.55;
@@ -885,14 +893,19 @@ function frame(now) {
   } else if (state.mode === 'race') {
     state.raceTime += dt;
     const input = playerInput();
-    stepRacer(player, input, dt);
-    for (const racer of racers) {
-      if (racer.isPlayer) continue;
-      if (state.raceKind === 'time') continue;
-      stepRacer(racer, aiInput(racer, track, racers, dt, time), dt);
+    const steps = Math.max(1, Math.ceil(dt / 0.033));
+    const stepDt = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      stepRacer(player, input, stepDt);
+      for (const racer of racers) {
+        if (racer.isPlayer) continue;
+        if (state.raceKind === 'time') continue;
+        stepRacer(racer, aiInput(racer, track, racers, stepDt, time), stepDt);
+      }
+      stepCollisions();
+      stepProjectiles(stepDt);
+      if (state.mode !== 'race') break;
     }
-    stepCollisions();
-    stepProjectiles(dt);
     const ordered = updateStandings(racers);
     for (const racer of racers) animateKart(racer.parts, racer, dt, time);
     chase.update(player, dt, time);

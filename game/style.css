@@ -23,8 +23,8 @@ button { font-family: inherit; cursor: pointer; }
 #hud-top-center { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); padding: 8px 26px; text-align: center; }
 #track-name { font-size: 25px; font-style: italic; letter-spacing: 2px; }
 #mode-name { font-size: 13px; letter-spacing: 4px; color: #ffd23f; }
-#standings { position: absolute; top: 16px; right: 16px; padding: 9px 12px; width: 218px; }
-#standings .row { display: flex; align-items: center; gap: 8px; padding: 3px 4px; font-size: 14px; border-radius: 6px; }
+#standings { position: absolute; top: 16px; right: 16px; padding: 9px 12px; width: 236px; }
+#standings .row { display: flex; align-items: center; gap: 8px; padding: 3px 4px; font-size: 13.5px; border-radius: 6px; white-space: nowrap; }
 #standings .row.me { background: rgba(255,210,63,0.22); outline: 1px solid #ffd23f; }
 #standings .p { width: 18px; color: #ffd23f; }
 #standings .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; flex: none; }

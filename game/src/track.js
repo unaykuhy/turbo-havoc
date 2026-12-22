@@ -129,6 +129,7 @@ function ribbon(samples, inner, outer, y, material, uvScale = 1) {
   geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
   geo.setIndex(indices);
   geo.computeVertexNormals();
+  material.side = THREE.DoubleSide;
   const mesh = new THREE.Mesh(geo, material);
   mesh.receiveShadow = true;
   return mesh;
@@ -156,7 +157,7 @@ function kerbRibbon(samples, side, def) {
   geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   geo.setIndex(indices);
   geo.computeVertexNormals();
-  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }));
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: THREE.DoubleSide }));
   mesh.receiveShadow = true;
   return mesh;
 }
@@ -278,9 +279,9 @@ export function buildTrack(def, seed = 7) {
   for (let i = 0; i < 26; i++) {
     const cloud = new THREE.Mesh(
       new THREE.SphereGeometry(9 + rand() * 16, 12, 8),
-      new THREE.MeshStandardMaterial({
-        color: def.theme === 'cyber' ? 0x2c3566 : 0xffffff, transparent: true,
-        opacity: def.theme === 'magma' ? 0.35 : 0.82, roughness: 1,
+      new THREE.MeshBasicMaterial({
+        color: def.theme === 'cyber' ? 0x39427a : def.theme === 'magma' ? 0x9a5a48 : 0xffffff,
+        transparent: true, opacity: def.theme === 'magma' ? 0.4 : 0.85, fog: false,
       }),
     );
     const a = rand() * Math.PI * 2;
@@ -302,7 +303,8 @@ export function buildTrack(def, seed = 7) {
       new THREE.MeshStandardMaterial({ color: 0x1287c9, roughness: 0.25, metalness: 0.35 }),
     );
     sea.rotation.x = -Math.PI / 2;
-    sea.position.set(330, -0.05, 60);
+    sea.scale.setScalar(0.78);
+    sea.position.set(560, -0.05, 80);
     group.add(sea);
   }
   group.add(ribbon(samples, -ROAD_HALF - 4.5, ROAD_HALF + 4.5, 0.0, paint(def.shoulder, 1, 0)));
@@ -418,7 +420,7 @@ export function buildTrack(def, seed = 7) {
   // Dressing scattered away from the racing line.
   let placed = 0;
   let guard = 0;
-  while (placed < 150 && guard++ < 900) {
+  while (placed < 118 && guard++ < 900) {
     const a = rand() * Math.PI * 2;
     const r = 40 + rand() * 300;
     const x = Math.cos(a) * r;
@@ -426,7 +428,7 @@ export function buildTrack(def, seed = 7) {
     let clear = true;
     for (let i = 0; i < SAMPLES; i += 18) {
       const s = samples[i].pos;
-      if ((s.x - x) ** 2 + (s.z - z) ** 2 < 30 ** 2) { clear = false; break; }
+      if ((s.x - x) ** 2 + (s.z - z) ** 2 < 44 ** 2) { clear = false; break; }
     }
     if (!clear) continue;
     if (def.theme === 'coast') {

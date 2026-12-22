@@ -243,6 +243,7 @@ export function buildKart(def) {
   shield.visible = false;
   kart.add(shield);
   kart.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  kart.scale.setScalar(1.3);
   return { group: kart, wheels, flames, shield, driver };
 }
 
