@@ -176,6 +176,8 @@ function addBuilding(group, rand, def, x, z, scale) {
   const base = def.theme === 'cyber' ? '#161d3d' : def.theme === 'magma' ? '#2c2126' : '#e8eef4';
   const lit = def.theme === 'cyber' ? '#7df3ff' : def.theme === 'magma' ? '#ffb37a' : '#ffe9a8';
   const tex = windowsTexture(base, lit);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2.5, 2.5);
   const building = new THREE.Mesh(
     new THREE.BoxGeometry(w, h, w),
     new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }),
@@ -399,7 +401,7 @@ export function buildTrack(def, seed = 7) {
   for (let row = 0; row < 5; row++) {
     const bench = new THREE.Mesh(new THREE.BoxGeometry(46, 1.1, 2.4), paint(0x39415a, 0.8, 0.2));
     bench.position.copy(standBase).addScaledVector(start.normal, -row * 2.2).setY(1.4 + row * 1.5);
-    bench.rotation.y = Math.atan2(start.tangent.x, start.tangent.z);
+    bench.rotation.y = Math.atan2(start.tangent.x, start.tangent.z) + Math.PI / 2;
     group.add(bench);
     for (let i = 0; i < 34; i++) {
       const fan = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.15, 0.6),
@@ -414,7 +416,7 @@ export function buildTrack(def, seed = 7) {
   }
   const roof = new THREE.Mesh(new THREE.BoxGeometry(50, 0.5, 15), paint(def.banner, 0.6, 0.25));
   roof.position.copy(standBase).addScaledVector(start.normal, -6).setY(12.6);
-  roof.rotation.y = Math.atan2(start.tangent.x, start.tangent.z);
+  roof.rotation.y = Math.atan2(start.tangent.x, start.tangent.z) + Math.PI / 2;
   roof.castShadow = true;
   group.add(roof);
   // Dressing scattered away from the racing line.

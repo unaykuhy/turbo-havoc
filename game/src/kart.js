@@ -154,11 +154,11 @@ export function buildKart(def) {
     pipe.rotation.x = Math.PI / 2;
     kart.add(pipe);
     const flame = new THREE.Mesh(
-      new THREE.ConeGeometry(0.17, 1.15, 12),
-      new THREE.MeshBasicMaterial({ color: 0xffa02e, transparent: true, opacity: 0.85 }),
+      new THREE.ConeGeometry(0.15, 0.85, 12),
+      new THREE.MeshBasicMaterial({ color: 0xffa02e, transparent: true, opacity: 0.8 }),
     );
     flame.rotation.x = Math.PI / 2;
-    flame.position.set(side * 0.34, s.stance + 0.58, s.length * 0.56 + 0.75);
+    flame.position.set(side * 0.34, s.stance + 0.58, s.length * 0.56 + 0.55);
     flame.visible = false;
     kart.add(flame);
     flames.push(flame);
@@ -257,7 +257,7 @@ export function animateKart(parts, state, dt, time) {
     flame.visible = boosting || state.throttle > 0.7;
     if (flame.visible) {
       const flicker = 0.85 + Math.sin(time * 47 + flame.position.x * 9) * 0.22;
-      flame.scale.set(1, boosting ? flicker * 1.5 : flicker * 0.55, 1);
+      flame.scale.set(1, boosting ? flicker * 1.05 : flicker * 0.45, 1);
       flame.material.color.set(boosting ? 0x35c8ff : 0xffa02e);
     }
   }

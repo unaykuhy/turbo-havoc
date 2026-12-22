@@ -745,10 +745,10 @@ function stageShot(name) {
     setLights(1);
     const start = track.samples[0];
     const camPos = start.pos.clone()
-      .addScaledVector(start.tangent, -47)
-      .addScaledVector(start.normal, 21).setY(16);
+      .addScaledVector(start.tangent, 10)
+      .addScaledVector(start.normal, 31).setY(17);
     camera.position.copy(camPos);
-    const gridCenter = start.pos.clone().addScaledVector(start.tangent, -17);
+    const gridCenter = start.pos.clone().addScaledVector(start.tangent, -24);
     camera.lookAt(gridCenter.x, 1.6, gridCenter.z);
     camera.fov = 58;
     camera.updateProjectionMatrix();
@@ -757,7 +757,7 @@ function stageShot(name) {
     return;
   }
   if (name === 'hero') {
-    const base = SAMPLES + 210;
+    const base = SAMPLES + 228;
     placeAt(player, base, -0.34, 54);
     player.drifting = true;
     player.driftDir = 1;
@@ -776,28 +776,29 @@ function stageShot(name) {
     chase.update(player, 0.5, 0);
     hud.toast('DRIFT BOOST READY!', '#35c8ff');
   } else if (name === 'items') {
-    const base = SAMPLES + 470;
+    const base = SAMPLES + 408;
     placeAt(player, base, 0.1, 52);
     player.item = 'magnet';
     player.magnetTimer = 5;
     player.shieldTimer = 7;
     player.boostTimer = 1.8;
-    const offsets = [18, 6, -14, -30, -52, -78];
-    const lanes = [-0.45, 0.5, -0.2, 0.42, -0.6, 0.05];
+    const offsets = [20, 9, 2, -16, -38, -64];
+    const lanes = [-0.45, 0.5, -0.62, 0.42, -0.6, 0.05];
     rivals.forEach((r, i) => placeAt(r, base + offsets[i], lanes[i], 49 - i * 2));
     rivals[2].spinTimer = 1.2;
     rivals[2].spinAngle = 1.9;
     syncMesh(rivals[2]);
     // A live rocket and an oil slick inside the frame.
     const mesh = makeRocketMesh();
-    const rp = track.samples[(Math.floor(base) + 30) % SAMPLES];
+    const rp = track.samples[(Math.floor(base) + 15) % SAMPLES];
     mesh.position.copy(rp.pos).addScaledVector(rp.normal, -2).setY(1.4);
+    mesh.scale.setScalar(1.5);
     mesh.rotation.y = Math.atan2(-rp.tangent.x, -rp.tangent.z);
     scene.add(mesh);
     projectiles.push({ mesh, owner: player, target: rivals[0], heading: mesh.rotation.y, speed: 0, life: 99 });
     const oil = makeOilMesh();
-    const op = track.samples[(Math.floor(base) - 9 + SAMPLES) % SAMPLES];
-    oil.position.copy(op.pos).addScaledVector(op.normal, 4);
+    const op = track.samples[(Math.floor(base) + 7) % SAMPLES];
+    oil.position.copy(op.pos).addScaledVector(op.normal, 5.5);
     scene.add(oil);
     traps.push({ mesh: oil, owner: rivals[3], life: 99, armTimer: 0 });
     state.raceTime = 96.18;
