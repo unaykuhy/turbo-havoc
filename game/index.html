@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TURBO HAVOC — 3D Kart Racing</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {"three": "./vendor/three.module.min.js"}}
+</script>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-top-left" class="panel">
+    <div id="pos-big">7TH</div>
+    <div id="lap-big">LAP 1/3</div>
+    <div id="race-timer">0:00.000</div>
+  </div>
+  <div id="hud-top-center" class="panel">
+    <div id="track-name">NEON COAST</div>
+    <div id="mode-name">QUICK RACE</div>
+  </div>
+  <div id="standings" class="panel"></div>
+  <div id="hud-bottom-left" class="panel">
+    <div id="item-slot">?</div>
+    <div>
+      <div id="item-name">NO ITEM</div>
+      <div id="ability-slot">ABILITY READY [E]</div>
+    </div>
+  </div>
+  <div id="hud-bottom-center" class="panel">
+    <div class="meter-label">NITRO</div>
+    <div class="meter"><div id="nitro-fill"></div></div>
+    <div class="meter-label">DRIFT</div>
+    <div class="meter"><div id="drift-fill"></div></div>
+  </div>
+  <div id="hud-bottom-right" class="panel">
+    <canvas id="minimap" width="190" height="150"></canvas>
+    <div id="speed-wrap"><span id="speed-num">0</span><small>KM/H</small></div>
+  </div>
+  <div id="toast"></div>
+  <div id="countdown"></div>
+  <div id="wrong-way">WRONG WAY!</div>
+  <div id="controls-hint">W gas · S brake · A/D steer · SPACE drift · SHIFT item · E ability · ESC pause</div>
+</div>
+
+<div id="menu">
+  <div id="menu-inner">
+    <div id="logo-kicker">SEVEN MACHINES · ONE CHAMPION · NO CLEAN RACES</div>
+    <h1 id="logo">TURBO<span>HAVOC</span></h1>
+    <div id="menu-buttons">
+      <button id="btn-quick" class="menu-btn primary" type="button">QUICK RACE</button>
+      <button id="btn-championship" class="menu-btn" type="button">CHAMPIONSHIP</button>
+      <button id="btn-time" class="menu-btn" type="button">TIME ATTACK</button>
+      <button id="btn-garage" class="menu-btn" type="button">KART GARAGE</button>
+      <button id="btn-settings" class="menu-btn" type="button">SETTINGS</button>
+    </div>
+    <div id="track-picker">
+      <div class="picker-label">TRACK</div>
+      <div id="track-cards"></div>
+    </div>
+    <div id="menu-footer">W/↑ gas · S/↓ brake · A/D steer · SPACE drift · SHIFT item · E ability · M mute</div>
+  </div>
+</div>
+
+<div id="garage" class="hidden">
+  <div id="garage-head">
+    <h2>KART GARAGE</h2>
+    <p>Seven machines. Pick your weapon.</p>
+  </div>
+  <div id="kart-detail" class="panel"></div>
+  <div id="kart-cards"></div>
+  <div id="garage-actions">
+    <button id="btn-garage-race" class="menu-btn primary" type="button">RACE WITH THIS KART</button>
+    <button id="btn-garage-back" class="menu-btn" type="button">BACK</button>
+  </div>
+</div>
+
+<div id="settings" class="hidden panel">
+  <h2>SETTINGS</h2>
+  <label>Music &amp; engine volume
+    <input id="set-volume" type="range" min="0" max="100" value="55">
+  </label>
+  <label>Camera shake
+    <input id="set-shake" type="checkbox" checked>
+  </label>
+  <label>Graphics quality
+    <select id="set-quality">
+      <option value="high" selected>High — shadows on</option>
+      <option value="low">Low — faster</option>
+    </select>
+  </label>
+  <button id="btn-settings-back" class="menu-btn" type="button">BACK</button>
+</div>
+
+<div id="pause" class="hidden panel">
+  <h2>PAUSED</h2>
+  <button id="btn-resume" class="menu-btn primary" type="button">RESUME</button>
+  <button id="btn-restart" class="menu-btn" type="button">RESTART RACE</button>
+  <button id="btn-quit" class="menu-btn" type="button">QUIT TO MENU</button>
+</div>
+
+<div id="results" class="hidden">
+  <div id="results-inner" class="panel">
+    <h2 id="results-title">RACE COMPLETE</h2>
+    <div id="podium"></div>
+    <div id="results-table"></div>
+    <div id="results-actions">
+      <button id="btn-next" class="menu-btn primary" type="button">NEXT RACE</button>
+      <button id="btn-rematch" class="menu-btn" type="button">REMATCH</button>
+      <button id="btn-results-menu" class="menu-btn" type="button">MAIN MENU</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
