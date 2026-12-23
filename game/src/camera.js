@@ -19,8 +19,8 @@ export class ChaseCamera {
     const speedRatio = Math.min(1, Math.abs(racer.speed) / 62);
     const back = new THREE.Vector3(Math.sin(racer.heading), 0, Math.cos(racer.heading));
     const side = new THREE.Vector3(back.z, 0, -back.x);
-    const dist = 10.1 + speedRatio * 2.7;
-    const height = 4.9 + speedRatio * 0.9;
+    const dist = 8.6 + speedRatio * 2.0;
+    const height = 4.4 + speedRatio * 0.7;
     const desired = racer.pos.clone()
       .addScaledVector(back, dist)
       .addScaledVector(side, -racer.steerVis * 1.6)

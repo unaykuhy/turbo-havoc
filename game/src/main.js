@@ -757,7 +757,7 @@ function stageShot(name) {
     return;
   }
   if (name === 'hero') {
-    const base = SAMPLES + 228;
+    const base = SAMPLES + 242;
     placeAt(player, base, -0.34, 54);
     player.drifting = true;
     player.driftDir = 1;
@@ -766,7 +766,7 @@ function stageShot(name) {
     player.steerVis = 1;
     player.item = 'rocket';
     player.boostTimer = 1.4;
-    const offsets = [26, 12, -16, -34, -58, -86];
+    const offsets = [17, 8, -11, -24, -40, -60];
     const lanes = [0.3, -0.05, 0.48, -0.55, 0.15, -0.3];
     rivals.forEach((r, i) => placeAt(r, base + offsets[i], lanes[i], 50 - i * 2));
     rivals[1].shieldTimer = 6;
@@ -909,6 +909,12 @@ function frame(now) {
     }
     const ordered = updateStandings(racers);
     for (const racer of racers) animateKart(racer.parts, racer, dt, time);
+    if (player.boostTimer > 0) {
+      particles.burst(player.pos.clone().setY(0.7), 0xbdf3ff, 3, 3, 2, 0.35);
+    }
+    if (player.drifting) {
+      particles.burst(player.pos.clone().setY(0.35), 0x35c8ff, 2, 4, 3, 0.4);
+    }
     chase.update(player, dt, time);
     hud.update(player, ordered, track, state.raceTime, dt);
     sound.engine(Math.abs(player.speed) / 62, player.boostTimer > 0, true);
@@ -920,7 +926,7 @@ function frame(now) {
       particles.burst(player.pos.clone().setY(4.5), [0xffd23f, 0x18e0ff, 0xff2e88][Math.floor(Math.random() * 3)], 22, 10, 10, 1.4);
     }
     if (SHOT === 'hero') {
-      particles.burst(player.pos.clone().setY(0.35), 0x35c8ff, 4, 4, 3, 0.45);
+      particles.burst(player.pos.clone().setY(0.35), 0x35c8ff, 7, 5, 4, 0.5);
     }
   } else if (state.mode === 'results') {
     chase.orbit(player.pos, 15, 6.5, time, 0.3);

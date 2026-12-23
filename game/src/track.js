@@ -422,7 +422,7 @@ export function buildTrack(def, seed = 7) {
   // Dressing scattered away from the racing line.
   let placed = 0;
   let guard = 0;
-  while (placed < 118 && guard++ < 900) {
+  while (placed < 175 && guard++ < 1400) {
     const a = rand() * Math.PI * 2;
     const r = 40 + rand() * 300;
     const x = Math.cos(a) * r;
@@ -430,7 +430,7 @@ export function buildTrack(def, seed = 7) {
     let clear = true;
     for (let i = 0; i < SAMPLES; i += 18) {
       const s = samples[i].pos;
-      if ((s.x - x) ** 2 + (s.z - z) ** 2 < 44 ** 2) { clear = false; break; }
+      if ((s.x - x) ** 2 + (s.z - z) ** 2 < 31 ** 2) { clear = false; break; }
     }
     if (!clear) continue;
     if (def.theme === 'coast') {
@@ -456,12 +456,12 @@ export function buildTrack(def, seed = 7) {
     group.add(crater);
   }
   // Trackside lamps, billboards and checkpoint arches.
-  for (let i = 30; i < SAMPLES; i += 60) {
+  for (let i = 30; i < SAMPLES; i += 40) {
     addLamp(group, def, samples[i].pos, samples[i].normal, i % 120 === 30 ? 1 : -1);
   }
-  const boardTexts = ['TURBO', 'HAVOC', 'DRIFT!', 'BOOST', 'NO CLEAN RACES'];
-  for (let k = 0; k < 5; k++) {
-    const s = samples[Math.floor((k + 0.5) * SAMPLES / 5)];
+  const boardTexts = ['TURBO', 'HAVOC', 'DRIFT!', 'BOOST', 'NO CLEAN RACES', 'TURBO', 'HAVOC', 'DRIFT!', 'BOOST', 'SEVEN MACHINES'];
+  for (let k = 0; k < 10; k++) {
+    const s = samples[Math.floor((k + 0.5) * SAMPLES / 10)];
     const p = s.pos.clone().addScaledVector(s.normal, (k % 2 ? 1 : -1) * (ROAD_HALF + 9));
     const tex = bannerTexture(boardTexts[k], def.name, '#141824', '#ffd23f');
     const board = new THREE.Mesh(new THREE.BoxGeometry(17, 3.6, 0.5),
@@ -476,6 +476,32 @@ export function buildTrack(def, seed = 7) {
       leg.position.set(lp.x, 2.1, lp.z);
       group.add(leg);
     }
+  }
+  // Pennant flags along both rails and a distant mountain ring.
+  for (let i = 0; i < SAMPLES; i += 36) {
+    for (const side of [-1, 1]) {
+      const s = samples[i];
+      const p = s.pos.clone().addScaledVector(s.normal, side * (ROAD_HALF + 3.4));
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 6.4, 6), paint(0x2b3040, 0.5, 0.7));
+      pole.position.set(p.x, 3.2, p.z);
+      group.add(pole);
+      const flag = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.05, 0.08),
+        paint((i / 36 + (side > 0 ? 1 : 0)) % 2 ? def.accent : def.banner, 0.65, 0.1));
+      const fp = p.clone().addScaledVector(s.tangent, 1.05);
+      flag.position.set(fp.x, 5.8, fp.z);
+      flag.rotation.y = Math.atan2(s.tangent.x, s.tangent.z) + Math.PI / 2;
+      flag.castShadow = true;
+      group.add(flag);
+    }
+  }
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2 + rand() * 0.2;
+    const r = 400 + rand() * 90;
+    const h = 55 + rand() * 75;
+    const peak = new THREE.Mesh(new THREE.ConeGeometry(70 + rand() * 55, h, 7),
+      paint(def.theme === 'cyber' ? 0x232c52 : def.theme === 'magma' ? 0x453038 : 0x5b8f7a, 1, 0));
+    peak.position.set(Math.cos(a) * r, h / 2 - 4, Math.sin(a) * r);
+    group.add(peak);
   }
   // Item box rows and boost pads at fixed progress marks.
   const itemRows = [0.14, 0.38, 0.62, 0.86].map((u) => Math.floor(u * SAMPLES));

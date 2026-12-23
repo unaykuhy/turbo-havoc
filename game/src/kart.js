@@ -154,7 +154,7 @@ export function buildKart(def) {
     pipe.rotation.x = Math.PI / 2;
     kart.add(pipe);
     const flame = new THREE.Mesh(
-      new THREE.ConeGeometry(0.15, 0.85, 12),
+      new THREE.ConeGeometry(0.19, 1.15, 12),
       new THREE.MeshBasicMaterial({ color: 0xffa02e, transparent: true, opacity: 0.8 }),
     );
     flame.rotation.x = Math.PI / 2;
@@ -210,6 +210,25 @@ export function buildKart(def) {
     skirt.position.y = 0.16;
     kart.add(skirt);
   }
+  // Underglow, mirrors and a pennant make speed and identity read at distance.
+  const glow = new THREE.Mesh(
+    new THREE.CircleGeometry(1.65, 24),
+    new THREE.MeshBasicMaterial({ color: def.accent, transparent: true, opacity: 0.34, depthWrite: false }),
+  );
+  glow.rotation.x = -Math.PI / 2;
+  glow.scale.set(1, 1.55, 1);
+  glow.position.y = 0.06;
+  kart.add(glow);
+  for (const side of [-1, 1]) {
+    const stalk = cylinder(0.035, 0.035, 0.55, darkMetal, side * 0.72, s.stance + 1.05, -0.18);
+    stalk.rotation.z = side * 0.7;
+    kart.add(stalk);
+    kart.add(rounded(0.34, 0.22, 0.1, accentMat, side * 0.92, s.stance + 1.22, -0.18));
+  }
+  const antenna = cylinder(0.025, 0.025, 1.5, darkMetal, -s.width * 0.42, s.stance + 1.35, s.length * 0.5);
+  kart.add(antenna);
+  const pennant = box(0.62, 0.34, 0.04, accentMat, -s.width * 0.42 + 0.32, s.stance + 1.95, s.length * 0.5);
+  kart.add(pennant);
   // Wheels with suspension arms; front pair steers.
   const wheels = [];
   const wheelPos = [
@@ -243,7 +262,7 @@ export function buildKart(def) {
   shield.visible = false;
   kart.add(shield);
   kart.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  kart.scale.setScalar(1.3);
+  kart.scale.setScalar(1.42);
   return { group: kart, wheels, flames, shield, driver };
 }
 
